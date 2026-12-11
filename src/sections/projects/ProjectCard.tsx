@@ -1,10 +1,11 @@
-import { Cat, SquareArrowUpRightExit } from 'lucide-react';
+import { SquareArrowUpRightExit } from 'lucide-react';
+import { FiGithub } from 'react-icons/fi';
 import type { Project } from '../../lib/types';
 import Tag from '../ui/Tag';
 
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <div className='bg-surface-raised p-5 flex flex-col gap-3 border border-line rounded-xl shadow-sm hover:-translate-y-0.5 flex-0 max-w-150'>
+    <div className='bg-surface-raised p-5 flex flex-col gap-3 border border-line rounded-xl shadow-sm hover:-translate-y-0.5 flex-0 md:max-w-150'>
       <p className='font-fancy uppercase tracking-wider text-xs text-ink-muted'>
         {project.header}
       </p>
@@ -18,7 +19,7 @@ function ProjectCard({ project }: { project: Project }) {
       <div className='h-0 border-b border-line' />
       <div className='flex gap-5'>
         <span className='flex items-center gap-1 text-sky-deep'>
-          <Cat size={20} />
+          <FiGithub size={20} />
           <p className='font-medium'>Code</p>
         </span>
         {project.liveLink && (

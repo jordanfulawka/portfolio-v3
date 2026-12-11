@@ -2,16 +2,27 @@ import { Menu } from 'lucide-react';
 import { useState } from 'react';
 import { AnimatePresence, motion, stagger } from 'motion/react';
 
-const navLinks = [
-  { name: 'Projects', href: '/projects' },
-  { name: 'Experience', href: '/experience' },
+type SectionKey = 'projects' | 'experience' | 'about';
+
+type NavLink =
+  | { name: string; section: SectionKey }
+  | { name: string; href: string; download?: string };
+
+const navLinks: NavLink[] = [
+  { name: 'Projects', section: 'projects' },
+  { name: 'Experience', section: 'experience' },
   { name: 'Blog', href: '/blog' },
-  { name: 'About', href: '/about' },
-  { name: 'Resume', href: '/resume' },
+  { name: 'About', section: 'about' },
+  { name: 'Resume', href: '/resume', download: 'resume.pdf' },
 ];
 
-function Nav() {
+type SectionRefs = Record<SectionKey, React.RefObject<HTMLDivElement | null>>;
+
+function Nav({ refs }: { refs: SectionRefs }) {
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const scrollTo = (key: SectionKey) =>
+    refs[key].current?.scrollIntoView({ behavior: 'smooth' });
 
   const list = {
     open: {
@@ -44,13 +55,28 @@ function Nav() {
           </motion.button>
         </AnimatePresence>
         <div className='hidden md:flex gap-5 font-main text-sm items-center font-medium'>
-          {navLinks.map((navLink) => {
-            return (
-              <p key={navLink.href} className=''>
+          {navLinks.map((navLink) =>
+            'section' in navLink ? (
+              <button
+                key={navLink.name}
+                className='text-ink'
+                onClick={() => scrollTo(navLink.section)}
+              >
                 {navLink.name}
-              </p>
-            );
-          })}
+              </button>
+            ) : (
+              <a
+                key={navLink.name}
+                className={
+                  navLink.name === 'Resume' ? 'text-sky-deep' : 'text-ink'
+                }
+                href={navLink.href}
+                download={navLink.download}
+              >
+                {navLink.name}
+              </a>
+            ),
+          )}
         </div>
       </div>
       <AnimatePresence>
@@ -63,9 +89,17 @@ function Nav() {
             className='overflow-hidden font-grotesk'
           >
             {navLinks.map((navLink) => {
-              return (
+              return 'section' in navLink ? (
                 <motion.li
-                  key={navLink.href}
+                  key={navLink.name}
+                  variants={item}
+                  className='p-2 border-b border-line hover:bg-sky-soft transition-all duration-300 text-sm font-medium'
+                >
+                  {navLink.name}
+                </motion.li>
+              ) : (
+                <motion.li
+                  key={navLink.name}
                   variants={item}
                   className='p-2 border-b border-line hover:bg-sky-soft transition-all duration-300 text-sm font-medium'
                 >

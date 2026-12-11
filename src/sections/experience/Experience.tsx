@@ -1,9 +1,9 @@
 import { experience } from '../../lib/experience';
 import ExperienceItem from './ExperienceItem';
 
-function Experience() {
+function Experience({ ref }: { ref: React.Ref<HTMLDivElement> }) {
   return (
-    <div className='p-5 max-w-300 mx-auto'>
+    <div className='p-5 max-w-300 mx-auto' ref={ref}>
       <h2 className='font-heading font-bold text-2xl'>Experience</h2>
       <div className='h-0 border-b border-line my-5' />
       <div className='flex flex-col gap-5'>
