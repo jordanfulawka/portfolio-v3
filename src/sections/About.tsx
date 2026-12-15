@@ -3,7 +3,7 @@ import { FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
 function About({ ref }: { ref: React.Ref<HTMLDivElement> }) {
   return (
     <div
-      className='p-5 max-w-300 mx-auto md:flex md:items-center md:gap-10'
+      className='p-5 max-w-300 mx-auto md:flex md:items-center md:gap-10 mb-10'
       ref={ref}
     >
       <div>

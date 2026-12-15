@@ -1,5 +1,5 @@
 import { Menu } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, stagger } from 'motion/react';
 
 type SectionKey = 'projects' | 'experience' | 'about';
@@ -13,7 +13,7 @@ const navLinks: NavLink[] = [
   { name: 'Experience', section: 'experience' },
   { name: 'Blog', href: '/blog' },
   { name: 'About', section: 'about' },
-  { name: 'Resume', href: '/resume', download: 'resume.pdf' },
+  { name: 'Resume', href: '/resume.pdf', download: 'resume.pdf' },
 ];
 
 type SectionRefs = Record<SectionKey, React.RefObject<HTMLDivElement | null>>;
@@ -38,6 +38,16 @@ function Nav({ refs }: { refs: SectionRefs }) {
     open: { opacity: 1, y: 0 },
     closed: { opacity: 0, y: -12 },
   };
+
+  useEffect(() => {
+    const closeMenu = () => {
+      setMenuOpen(false);
+    };
+
+    addEventListener('resize', closeMenu);
+
+    return () => removeEventListener('resize', closeMenu);
+  }, []);
 
   return (
     <div className='w-full bg-surface-raised'>
@@ -93,7 +103,8 @@ function Nav({ refs }: { refs: SectionRefs }) {
                 <motion.li
                   key={navLink.name}
                   variants={item}
-                  className='p-2 border-b border-line hover:bg-sky-soft transition-all duration-300 text-sm font-medium'
+                  className='p-2 border-b border-line hover:bg-sky-soft transition-all duration-300 text-sm font-medium cursor-pointer'
+                  onClick={() => scrollTo(navLink.section)}
                 >
                   {navLink.name}
                 </motion.li>
@@ -101,9 +112,11 @@ function Nav({ refs }: { refs: SectionRefs }) {
                 <motion.li
                   key={navLink.name}
                   variants={item}
-                  className='p-2 border-b border-line hover:bg-sky-soft transition-all duration-300 text-sm font-medium'
+                  className={`p-2 border-b border-line hover:bg-sky-soft transition-all duration-300 text-sm font-medium cursor-pointer ${navLink.name === 'Resume' ? 'text-sky-deep' : 'text-ink'}`}
                 >
-                  {navLink.name}
+                  <a href={navLink.href} download={navLink.download}>
+                    {navLink.name}
+                  </a>
                 </motion.li>
               );
             })}

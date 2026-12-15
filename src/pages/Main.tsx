@@ -4,6 +4,7 @@ import Experience from '../sections/experience/Experience';
 import Hero from '../sections/Hero';
 import Nav from '../sections/Nav';
 import Projects from '../sections/projects/Projects';
+import Footer from '../sections/Footer';
 
 function Main() {
   const projectsRef = useRef<HTMLDivElement>(null);
@@ -23,6 +24,7 @@ function Main() {
       <Projects ref={projectsRef} />
       <Experience ref={experienceRef} />
       <About ref={aboutRef} />
+      <Footer />
     </div>
   );
 }

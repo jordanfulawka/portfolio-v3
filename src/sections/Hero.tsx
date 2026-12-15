@@ -1,6 +1,6 @@
 function Hero() {
   return (
-    <div className='p-5 max-w-300 mx-auto flex-wrap md:flex md:gap-5 md:items-center'>
+    <div className='p-5 max-w-300 mt-10 md:mt-0 mx-auto flex-wrap md:flex md:gap-5 md:items-center'>
       <div className='flex flex-col gap-3 md:flex-3'>
         <h5 className='font-fancy uppercase text-xs font-light tracking-wider'>
           Software Developer · London, Ontario
