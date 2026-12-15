@@ -25,7 +25,14 @@ function Nav() {
   const navigate = useNavigate();
 
   const refs = useRefs();
-  console.log(refs);
+
+  useEffect(() => {
+    const target = (location.state as { scrollTo?: SectionKey } | null)
+      ?.scrollTo;
+    if (!target) return;
+    refs[target].current?.scrollIntoView({ behavior: 'smooth' });
+    navigate('.', { replace: true, state: null });
+  });
 
   const scrollTo = (key: SectionKey) => {
     setMenuOpen(false);

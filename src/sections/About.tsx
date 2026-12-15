@@ -1,10 +1,13 @@
 import { FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
+import { useRefs } from '../contexts/RefProvider';
 
-function About({ ref }: { ref: React.Ref<HTMLDivElement> }) {
+function About() {
+  const { about } = useRefs();
+
   return (
     <div
       className='p-5 max-w-300 mx-auto md:flex md:items-center md:gap-10 mb-10'
-      ref={ref}
+      ref={about}
     >
       <div>
         <h2 className='font-heading font-bold text-2xl'>About</h2>
