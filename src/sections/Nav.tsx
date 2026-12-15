@@ -1,6 +1,8 @@
 import { Menu } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, stagger } from 'motion/react';
+import { NavLink, useLocation, useNavigate } from 'react-router';
+import { useRefs } from '../contexts/RefProvider';
 
 type SectionKey = 'projects' | 'experience' | 'about';
 
@@ -16,13 +18,23 @@ const navLinks: NavLink[] = [
   { name: 'Resume', href: '/resume.pdf', download: 'resume.pdf' },
 ];
 
-type SectionRefs = Record<SectionKey, React.RefObject<HTMLDivElement | null>>;
-
-function Nav({ refs }: { refs: SectionRefs }) {
+function Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const scrollTo = (key: SectionKey) =>
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const refs = useRefs();
+  console.log(refs);
+
+  const scrollTo = (key: SectionKey) => {
+    setMenuOpen(false);
+    if (location.pathname !== '/') {
+      navigate('/', { state: { scrollTo: key } });
+      return;
+    }
     refs[key].current?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   const list = {
     open: {
@@ -74,7 +86,7 @@ function Nav({ refs }: { refs: SectionRefs }) {
               >
                 {navLink.name}
               </button>
-            ) : (
+            ) : navLink.name === 'Resume' ? (
               <a
                 key={navLink.name}
                 className={
@@ -85,6 +97,10 @@ function Nav({ refs }: { refs: SectionRefs }) {
               >
                 {navLink.name}
               </a>
+            ) : (
+              <NavLink key={navLink.name} to='/blog'>
+                {navLink.name}
+              </NavLink>
             ),
           )}
         </div>
