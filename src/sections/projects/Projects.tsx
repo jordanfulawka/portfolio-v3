@@ -17,7 +17,7 @@ function Projects() {
       </div>
       <div className='gap-5 flex flex-col items-center md:grid md:grid-cols-2 md:justify-items-center md:items-stretch'>
         {projects.map((project) => (
-          <ProjectCard project={project} />
+          <ProjectCard key={project.name} project={project} />
         ))}
       </div>
     </div>
