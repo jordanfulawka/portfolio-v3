@@ -3,7 +3,7 @@ import { Outlet } from 'react-router';
 
 function Main() {
   return (
-    <div className='h-full bg-surface'>
+    <div className='min-h-screen bg-surface'>
       <Nav />
       <Outlet />
     </div>
