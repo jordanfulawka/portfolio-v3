@@ -1,4 +1,9 @@
+import { NavLink } from 'react-router';
+import { useRefs } from '../contexts/RefProvider';
+
 function Hero() {
+  const { projects: projectsRef } = useRefs();
+
   return (
     <div className='p-5 max-w-300 mt-10 md:mt-0 mx-auto flex-wrap md:flex md:gap-5 md:items-center'>
       <div className='flex flex-col gap-3 md:flex-3'>
@@ -13,12 +18,20 @@ function Hero() {
           where I keep my work and write about what I'm figuring out.
         </p>
         <div className='flex justify-start gap-5'>
-          <button className='bg-sky py-3 px-5 rounded-lg font-main font-semibold text-sm'>
+          <button
+            className='bg-sky py-3 px-5 rounded-lg font-main font-semibold text-sm cursor-pointer'
+            onClick={() => {
+              projectsRef.current?.scrollIntoView({ behavior: 'smooth' });
+            }}
+          >
             See my projects
           </button>
-          <button className='bg-surface-raised border border-line py-3 px-5 rounded-lg font-main font-semibold text-sm'>
+          <NavLink
+            className='bg-surface-raised border border-line py-3 px-5 rounded-lg font-main font-semibold text-sm'
+            to='/blog'
+          >
             Read the blog
-          </button>
+          </NavLink>
         </div>
       </div>
       <div className='bg-sky p-6 rounded-xl mt-5 md:min-w-80 md:flex-1'>
