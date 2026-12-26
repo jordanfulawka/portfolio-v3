@@ -1,7 +1,7 @@
 import { SquareArrowUpRightExit } from 'lucide-react';
 import { FiGithub } from 'react-icons/fi';
-import type { Project } from '../../lib/types';
-import Tag from '../ui/Tag';
+import type { Project } from '../lib/types';
+import Tag from './Tag';
 
 const linkClass =
   'group/link flex items-center gap-1 text-sky-deep font-medium rounded-sm hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring';

@@ -1,5 +1,5 @@
-import type { Experience } from '../../lib/types';
-import Tag from '../ui/Tag';
+import type { Experience } from '../lib/types';
+import Tag from './Tag';
 
 function ExperienceItem({ item }: { item: Experience }) {
   return (

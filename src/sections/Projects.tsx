@@ -1,6 +1,6 @@
-import { useRefs } from '../../contexts/RefProvider';
-import { projects } from '../../lib/projects';
-import ProjectCard from './ProjectCard';
+import { useRefs } from '../contexts/RefProvider';
+import { projects } from '../lib/projects';
+import ProjectCard from '../components/ProjectCard';
 
 function Projects() {
   const { projects: projectsRef } = useRefs();
