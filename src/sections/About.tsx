@@ -12,16 +12,27 @@ function About() {
       <div>
         <h2 className='font-heading font-bold text-2xl'>About</h2>
         <p className='text-ink-muted font-main mt-5'>
-          Lorem Ipsum is simply dummy text of the printing and typesetting
-          industry. Lorem Ipsum has been the industry's standard dummy text ever
-          since 1966, when designers at Letraset and James Mosley, the librarian
-          at St Bride Printing Library in London, took a 1914 Cicero translation
-          and scrambled it to make dummy text for Letraset's Body Type sheets.
-          It has survived not only many decades, but also the leap into
-          electronic typesetting, remaining essentially unchanged. It was
-          popularised thanks to these sheets and more recently with desktop
-          publishing software like Aldus PageMaker and Microsoft Word including
-          versions of Lorem Ipsum.
+          I wrote my first program at 13, when I taught myself Python so I could
+          build a bot that would automatically fish for me in Minecraft. It was
+          supposed to watch the pixels on my screen and reel in when they
+          changed. I worked tirelessly on it so that I could be the richest
+          player on my server... it never worked, not even once.
+        </p>
+        <p className='text-ink-muted font-main mt-5'>
+          I never did get rich, but I was hooked, and I've been building things
+          ever since. Most of what I know came from picking a project I had no
+          idea how to make, then figuring it out along the way. My stuff
+          <em>usually</em> works now, though.
+        </p>
+        <p className='text-ink-muted font-main mt-5'>
+          I also just like knowing how things work. If I use something every
+          day, at some point I'll want to know what's going on underneath it,
+          and I'll happily read a whole textbook to find out, even if I never
+          end up needing it.
+        </p>
+        <p className='text-ink-muted font-main mt-5'>
+          If you're into any of this too, or just want to talk about it, I'd
+          love to hear from you.
         </p>
       </div>
       <div className='bg-surface-sunk flex flex-col gap-3 p-5 rounded-2xl mt-5 shrink-0 md:w-75 h-40'>
