@@ -12,10 +12,11 @@ function Hero() {
         </h5>
         <h1 className='font-heading font-bold text-4xl'>Jordan Fulawka</h1>
         <p className='text-ink-muted text-lg'>
-          I'm a full stack developer that learns best by building. I'm currently
+          I'm a curious developer that learns best by building. I'm currently
           writing software at Aurelis, a custom-software shop in Toronto, and
-          spend the rest of my time learning things I'm curious about. This is
-          where I keep my work and write about what I'm figuring out.
+          spend most the rest of my time learning things I'm curious about. I
+          like video games, music, skiing, and reading. This is where I keep my
+          work and write about what I'm figuring out.
         </p>
         <div className='flex justify-start gap-5'>
           <button

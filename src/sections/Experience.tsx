@@ -1,6 +1,6 @@
-import { useRefs } from '../../contexts/RefProvider';
-import { experience } from '../../lib/experience';
-import ExperienceItem from '../../components/ExperienceItem';
+import { useRefs } from '../contexts/RefProvider';
+import { experience } from '../lib/experience';
+import ExperienceItem from '../components/ExperienceItem';
 
 function Experience() {
   const { experience: experienceRef } = useRefs();

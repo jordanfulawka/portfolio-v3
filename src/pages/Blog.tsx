@@ -14,7 +14,7 @@ function Blog() {
         <p className='text-ink-muted text-lg'>
           Here is where I post my thoughts. This will be mostly about things
           that I'm learning or building, or just anything else that's on my
-          mind.
+          mind. All words here are strictly my own.
         </p>
       </div>
       <div className='mt-10 flex flex-col gap-4'>
