@@ -69,6 +69,50 @@
   --font-fancy: 'JetBrains Mono', sans-serif;
 }
 
+@layer base {
+  .dark {
+    --color-line: #22344a;
+
+    /* page */
+    --color-surface: #0d1621;
+
+    /* cards */
+    --color-surface-raised: #142130;
+
+    /* code */
+    --color-surface-sunk: #0a121b;
+
+    /* text */
+    --color-ink: #e8f1fa;
+
+    /* secondary text */
+    --color-ink-muted: #9db0c4;
+
+    /* primary button, accent bar, cover*/
+    --color-sky: #7cc0f0;
+
+    --color-on-sky: #0f1d2b;
+
+    /* tags, hover tints */
+    --color-sky-soft: #17324a;
+
+    --color-sky-ink: #b5defa;
+
+    /* links, active nav, focus */
+    --color-sky-deep: #8fcdf5;
+
+    /* "new" post marker (once per view) */
+    --color-sun: #f2b544;
+
+    --color-sun-soft: #3a2c10;
+
+    --color-sun-ink: #f2c56a;
+
+    /* for focus */
+    --color-focus-ring: #8fcdf5;
+  }
+}
+
 html {
   scrollbar-width: none;
 }

@@ -37,7 +37,7 @@ function BlogPost() {
 
         <hr className='my-8 border-line' />
 
-        <div className='prose max-w-none prose-headings:font-heading prose-headings:text-ink prose-p:text-ink prose-li:text-ink prose-a:text-sky-deep prose-strong:text-ink prose-code:font-fancy'>
+        <div className='prose max-w-none prose-headings:font-heading prose-headings:text-ink prose-p:text-ink prose-li:text-ink prose-a:text-sky-deep prose-strong:text-ink prose-code:text-ink prose-code:font-fancy'>
           <post.Component />
         </div>
       </article>

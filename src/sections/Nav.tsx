@@ -1,4 +1,4 @@
-import { Menu } from 'lucide-react';
+import { Menu, Moon, Sun } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, stagger } from 'motion/react';
 import { NavLink, useLocation, useNavigate } from 'react-router';
@@ -20,6 +20,9 @@ const navLinks: NavLink[] = [
 
 function Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isDark, setIsDark] = useState(() =>
+    document.documentElement.classList.contains('dark'),
+  );
 
   const location = useLocation();
   const navigate = useNavigate();
@@ -68,50 +71,66 @@ function Nav() {
     return () => removeEventListener('resize', closeMenu);
   }, []);
 
+  function toggleDarkMode() {
+    const next = !isDark;
+    document.documentElement.classList.toggle('dark');
+    setIsDark(next);
+  }
+
   return (
     <div className='w-full bg-surface-raised'>
-      <div className='flex justify-between z-2 bg-surface-raised p-5 font-inter border-b border-line'>
+      <div className='flex justify-between items-center z-2 bg-surface-raised p-5 font-inter border-b border-line'>
         <NavLink className='font-grotesk font-semibold' to='/'>
           Jordan Fulawka
         </NavLink>
-        <AnimatePresence>
-          <motion.button
-            onClick={() => setMenuOpen((prev) => !prev)}
-            animate={{ transform: menuOpen ? 'rotate(90deg)' : 'rotate(0)' }}
-            initial={{ transform: 'rotate(0)' }}
-            exit={{ transform: 'rotate(0)' }}
-            className='md:hidden'
+
+        <div className='flex items-center gap-4'>
+          <div className='hidden md:flex gap-5 font-main text-sm items-center font-medium'>
+            {navLinks.map((navLink) =>
+              'section' in navLink ? (
+                <button
+                  key={navLink.name}
+                  className='text-ink'
+                  onClick={() => scrollTo(navLink.section)}
+                >
+                  {navLink.name}
+                </button>
+              ) : navLink.name === 'Resume' ? (
+                <a
+                  key={navLink.name}
+                  className={
+                    navLink.name === 'Resume' ? 'text-sky-deep' : 'text-ink'
+                  }
+                  href={navLink.href}
+                  download={navLink.download}
+                >
+                  {navLink.name}
+                </a>
+              ) : (
+                <NavLink key={navLink.name} to='/blog'>
+                  {navLink.name}
+                </NavLink>
+              ),
+            )}
+          </div>
+          <button
+            onClick={toggleDarkMode}
+            title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            className='p-2 rounded-lg border border-line text-ink-muted cursor-pointer transition-colors hover:bg-sky-soft hover:text-sky-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring'
           >
-            <Menu />
-          </motion.button>
-        </AnimatePresence>
-        <div className='hidden md:flex gap-5 font-main text-sm items-center font-medium'>
-          {navLinks.map((navLink) =>
-            'section' in navLink ? (
-              <button
-                key={navLink.name}
-                className='text-ink'
-                onClick={() => scrollTo(navLink.section)}
-              >
-                {navLink.name}
-              </button>
-            ) : navLink.name === 'Resume' ? (
-              <a
-                key={navLink.name}
-                className={
-                  navLink.name === 'Resume' ? 'text-sky-deep' : 'text-ink'
-                }
-                href={navLink.href}
-                download={navLink.download}
-              >
-                {navLink.name}
-              </a>
-            ) : (
-              <NavLink key={navLink.name} to='/blog'>
-                {navLink.name}
-              </NavLink>
-            ),
-          )}
+            {isDark ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+          <AnimatePresence>
+            <motion.button
+              onClick={() => setMenuOpen((prev) => !prev)}
+              animate={{ transform: menuOpen ? 'rotate(90deg)' : 'rotate(0)' }}
+              initial={{ transform: 'rotate(0)' }}
+              exit={{ transform: 'rotate(0)' }}
+              className='md:hidden'
+            >
+              <Menu />
+            </motion.button>
+          </AnimatePresence>
         </div>
       </div>
       <AnimatePresence>

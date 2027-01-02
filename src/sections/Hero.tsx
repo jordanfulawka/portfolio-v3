@@ -20,7 +20,7 @@ function Hero() {
         </p>
         <div className='flex justify-start gap-5'>
           <button
-            className='bg-sky py-3 px-5 rounded-lg font-main font-semibold text-sm cursor-pointer'
+            className='bg-sky text-on-sky py-3 px-5 rounded-lg font-main font-semibold text-sm cursor-pointer'
             onClick={() => {
               projectsRef.current?.scrollIntoView({ behavior: 'smooth' });
             }}
@@ -35,15 +35,15 @@ function Hero() {
           </NavLink>
         </div>
       </div>
-      <div className='bg-sky p-6 rounded-xl mt-5 md:min-w-80 md:flex-1'>
+      <div className='bg-sky text-on-sky p-6 rounded-xl mt-5 md:min-w-80 md:flex-1'>
         <img
           src='wolf.jpg'
           className='rounded-full w-35 h-35 object-cover border-5 border-focus-ring'
         />
         <p className='font-fancy text-sm mt-5 mb-2 uppercase'>Currently</p>
-        <ul className='font-main flex flex-col gap-1.5 text-on-sky'>
+        <ul className='font-main flex flex-col gap-1.5'>
           <li>Software developer at Aurelis</li>
-          <li>Building a distributed job scheulder in Java</li>
+          <li>Building a distributed job scheduler in Java</li>
           <li>Reading about operating systems</li>
         </ul>
       </div>
