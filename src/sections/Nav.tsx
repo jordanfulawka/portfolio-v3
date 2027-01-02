@@ -164,7 +164,7 @@ function Nav() {
                 <motion.li
                   key={navLink.name}
                   variants={item}
-                  className='p-2 border-b border-line hover:bg-sky-soft transition-all duration-300 text-sm font-medium cursor-pointer'
+                  className='p-2 border-b border-line hover:bg-sky-soft transition-colors duration-300 text-sm font-medium cursor-pointer'
                   onClick={() => scrollAfterClose(navLink.section)}
                 >
                   {navLink.name}
@@ -173,7 +173,7 @@ function Nav() {
                 <motion.li
                   key={navLink.name}
                   variants={item}
-                  className={`p-2 border-b border-line hover:bg-sky-soft transition-all duration-300 text-sm font-medium cursor-pointer ${navLink.name === 'Resume' ? 'text-sky-deep' : 'text-ink'}`}
+                  className={`p-2 border-b border-line hover:bg-sky-soft transition-colors duration-300 text-sm font-medium cursor-pointer ${navLink.name === 'Resume' ? 'text-sky-deep' : 'text-ink'}`}
                 >
                   <a href={navLink.href} download={navLink.download}>
                     {navLink.name}
