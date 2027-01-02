@@ -44,7 +44,7 @@ function Hero() {
         <ul className='font-main flex flex-col gap-1.5'>
           <li>Software developer at Aurelis</li>
           <li>Building a distributed job scheduler in Java</li>
-          <li>Reading about operating systems</li>
+          <li>Reading Designing Data Intensive Applications</li>
         </ul>
       </div>
     </div>
