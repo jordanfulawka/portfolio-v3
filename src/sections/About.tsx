@@ -1,8 +1,26 @@
-import { FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
+import { FiCheck, FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
 import { useRefs } from '../contexts/RefProvider';
+import { useRef, useState } from 'react';
+
+const EMAIL_ADDRESS = 'jordan.fulawka@outlook.com';
 
 function About() {
   const { about } = useRefs();
+
+  const [copied, setCopied] = useState(false);
+  const timeoutRef = useRef<number | undefined>(undefined);
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(EMAIL_ADDRESS);
+    } catch {
+      window.location.href = `mailto:${EMAIL_ADDRESS}`;
+      return;
+    }
+    setCopied(true);
+    window.clearTimeout(timeoutRef.current);
+    timeoutRef.current = window.setTimeout(() => setCopied(false), 1000);
+  }
 
   return (
     <div
@@ -21,7 +39,7 @@ function About() {
         <p className='text-ink-muted font-main mt-5'>
           I never did get rich, but I was hooked, and I've been building things
           ever since. Most of what I know came from picking a project I had no
-          idea how to make, then figuring it out along the way. My stuff
+          idea how to make, then figuring it out along the way. My stuff{' '}
           <em>usually</em> works now, though.
         </p>
         <p className='text-ink-muted font-main mt-5'>
@@ -39,15 +57,30 @@ function About() {
         <p className='uppercase font-fancy text-ink-muted text-xs'>
           Get in touch
         </p>
-        <div className='text-sky-deep flex items-center gap-2 font-semibold'>
-          <FiMail /> Send me an email
-        </div>
-        <div className='text-sky-deep flex items-center gap-2 font-semibold'>
+        <button
+          className='text-sky-deep flex items-center gap-2 font-semibold cursor-pointer'
+          onClick={copyEmail}
+        >
+          {copied ? <FiCheck /> : <FiMail />}
+          {copied ? 'Copied!' : 'Copy email to clipboard'}
+        </button>
+        <span role='status' className='sr-only'>
+          {copied ? 'Email copied to clipboard' : ''}
+        </span>
+        <a
+          href='https://github.com/jordanfulawka'
+          target='_blank'
+          className='text-sky-deep flex items-center gap-2 font-semibold cursor-pointer'
+        >
           <FiGithub /> GitHub
-        </div>
-        <div className='text-sky-deep flex items-center gap-2 font-semibold'>
+        </a>
+        <a
+          href='https://www.linkedin.com/in/jordanfulawka/'
+          target='_blank'
+          className='text-sky-deep flex items-center gap-2 font-semibold cursor-pointer'
+        >
           <FiLinkedin /> LinkedIn
-        </div>
+        </a>
       </div>
     </div>
   );
