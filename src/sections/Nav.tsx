@@ -87,6 +87,7 @@ function Nav() {
   function toggleDarkMode() {
     const next = !isDark;
     document.documentElement.classList.toggle('dark');
+    localStorage.setItem('theme', next ? 'dark' : 'light');
     setIsDark(next);
   }
 
