@@ -1,5 +1,5 @@
 import { Menu, Moon, Sun } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, stagger } from 'motion/react';
 import { NavLink, useLocation, useNavigate } from 'react-router';
 import { useRefs } from '../contexts/RefProvider';
@@ -28,6 +28,7 @@ function Nav() {
   const navigate = useNavigate();
 
   const refs = useRefs();
+  const pendingSection = useRef<SectionKey | null>(null);
 
   useEffect(() => {
     const target = (location.state as { scrollTo?: SectionKey } | null)
@@ -38,12 +39,24 @@ function Nav() {
   });
 
   const scrollTo = (key: SectionKey) => {
-    setMenuOpen(false);
     if (location.pathname !== '/') {
       navigate('/', { state: { scrollTo: key } });
       return;
     }
     refs[key].current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  // Motion resets the scroll position when the menu starts closing, which
+  // cancels a smooth scroll, so wait until the menu has finished closing.
+  const scrollAfterClose = (key: SectionKey) => {
+    pendingSection.current = key;
+    setMenuOpen(false);
+  };
+
+  const handleMenuClosed = () => {
+    const key = pendingSection.current;
+    pendingSection.current = null;
+    if (key) scrollTo(key);
   };
 
   const list = {
@@ -122,7 +135,10 @@ function Nav() {
           </button>
           <AnimatePresence>
             <motion.button
-              onClick={() => setMenuOpen((prev) => !prev)}
+              onClick={() => {
+                pendingSection.current = null;
+                setMenuOpen((prev) => !prev);
+              }}
               animate={{ transform: menuOpen ? 'rotate(90deg)' : 'rotate(0)' }}
               initial={{ transform: 'rotate(0)' }}
               exit={{ transform: 'rotate(0)' }}
@@ -133,7 +149,7 @@ function Nav() {
           </AnimatePresence>
         </div>
       </div>
-      <AnimatePresence>
+      <AnimatePresence onExitComplete={handleMenuClosed}>
         {menuOpen && (
           <motion.ul
             variants={list}
@@ -148,7 +164,7 @@ function Nav() {
                   key={navLink.name}
                   variants={item}
                   className='p-2 border-b border-line hover:bg-sky-soft transition-all duration-300 text-sm font-medium cursor-pointer'
-                  onClick={() => scrollTo(navLink.section)}
+                  onClick={() => scrollAfterClose(navLink.section)}
                 >
                   {navLink.name}
                 </motion.li>
