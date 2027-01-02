@@ -93,8 +93,8 @@ function Nav() {
 
   return (
     <div className='w-full bg-surface-raised'>
-      <div className='flex justify-between items-center z-2 bg-surface-raised p-5 font-inter border-b border-line'>
-        <NavLink className='font-grotesk font-semibold' to='/'>
+      <div className='flex justify-between items-center z-2 bg-surface-raised p-5 border-b border-line'>
+        <NavLink className='font-heading font-semibold' to='/'>
           Jordan Fulawka
         </NavLink>
 
@@ -157,7 +157,7 @@ function Nav() {
             initial='closed'
             animate='open'
             exit='closed'
-            className='overflow-hidden font-grotesk'
+            className='overflow-hidden'
           >
             {navLinks.map((navLink) => {
               return 'section' in navLink ? (
