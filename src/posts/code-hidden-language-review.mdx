@@ -1,0 +1,67 @@
+import cover from './imgs/code-the-hidden-language-of-hardware-and-software-cover.jpeg';
+
+{/*
+Book review guidelines:
+
+1. title
+2. quick facst. book, author, who it's for, and my verdict.
+3. why i picked it up. what was i working on, stuck on, or curious about
+4. what its about
+5. what i learned
+6. what i liked, didnt like
+7. what im doing differently
+8. who should read it
+
+*/}
+
+export const meta = {
+  title:
+    'Book Review - Code: The Hidden Language of Computer Hardware and Software',
+  date: '2026-12-26',
+  summary: 'My take on this book by Charles Petzold',
+};
+
+_Code: The Hidden Language of Computer Hardware and Software_ by Charles Petzold is a book for anyone that wants to extend their understanding of computers, but may not have a foundation in computers, logic, or hardware. I'd highly recommend it to beginners, to developers who never learned the hardware side, or to anyone just wants an interesting read.
+
+<img src={cover} alt="Cover of Code by Charles Petzold"/>
+
+There are so many layers of abstraction between a monitor, keyboard, and mouse that it's easy to forget about all of the other processes that take place. This book really brought me back down to reality and helped me gain an appreciation for the centuries worth of innovation and research that went into crafting the modern computer. Looking back, we really are standing on the shoulders of giants.
+
+I picked up this book because I didn't actually know how computers work. Despite being a computer science student and studying for 5 years, I never actually had it broken down to me from the start. The closest I ever got was taking a class called, "Digital Systems", that dealt heavily with boolean logic and circuits.
+
+### What's actually in the book? A brief summary
+
+The book starts far away from computers, discussing that idea of "what actually is code?" It talks about Morse code and Braille, which turn out not to be that different from the code we write today. From there, it introduces number systems like binary and hexadecimal. I'd worked with these before, but the book still deepened my understanding of them.
+
+Next comes logic. Petzold starts with AND, OR, and NOT on paper, then turns them into circuits built from logic gates. Around here is where I think the average reader will start to see how enough of these circuits woven together could become something resembling a computer. He then uses these gates to build an adder, extends it to handle subtraction, and introduces flip-flops which let a circuit remember a bit. There's even a chapter dedicated to building a clock circuit that is sort of a culmination of everything the book had talked about up to that point.
+
+From around chapter 19 on, the book gets a lot more technical, as now all of the pieces covered get assembled into a working computer. Flip-flops become RAM, adders become a part of the arithmetic logic unit (ALU), and control signals tie everything together into a CPU that executes instructions. The RAM section was my favourite part of the book, because it took something I didn't understand at all and made it into something I could actually digest. I find myself now actively thinking about all of the things that the RAM has to do in my own personal computer.
+
+The last few chapters zoom back out to cover peripherals, operating systems, programming languages, and briefly, the internet.
+
+### My takeaways
+
+#### Computers are not magic. They're just layers of simple things
+
+Anything a computer does can be traced back to simple logic gates. The book starts from a simple flashlight circuit with a single voltage source and a switch. This idea is then built on to introduce relays, which then became logic gates, which were constructed together to make adders, which were then used with flip-flops to store results in memory. Wiring enough of these components together can eventually make a working CPU.
+
+#### Code is just an agreed way to represent information
+
+"Code" to me used to make me think of JavaScript or C++, but it's actually a much more abstract idea than that. A code is simply a ruleset that both the sender and receiver have agreed on. In Morse code, a dot followed by a dash means "A" only because that's what has been agreed upon. Braille works the same way with raised dots. Computers work the same way with 1s and 0s. Some of those rules, like a CPU's instructions, are built into the hardware, while others, like ASCII, are just conventions people agreed on.
+
+
+#### Bits have no built-in meaning
+
+Bits can mean different things depending on the context they're used in. The exact same byte can be a number, a letter, an instruction, or even part of a memory address. For example, `01000001` is 65 as a number and an "A" in ASCII. But to the Intel 8080, the processor the book looks at, it is an instruction to copy a value from one register to another. The byte itself never changes, only how it's interpreted.
+
+### What I got stuck on
+
+During some of the more technical sections I felt that it was really easy to get lost. There are diagrams throughout the book, but they became really hard to follow during complex processes with a lot of moving parts. The author has a [website](https://www.codehiddenlanguage.com/) with dynamic and interactive diagrams that I think would be very helpful to someone going through the book.
+
+### Was it worth reading?
+
+I'd say 100% yes, this book is worth reading for anyone interested in the topic. It assumes zero knowledge, and slowly introduces new ideas in a natural and fun way. I can also see it being a really useful reference manual, where someone could just skim chapters of interest as a refresher.
+
+I'm no hardware expert now, but I finally have a real picture of what's going on underneath the code I write, and I have a newfound appreciation for the abstraction that modern programming languages provide.
+
+Well... that is one book down of many. On to the next
